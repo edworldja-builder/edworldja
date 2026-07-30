@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ed Angsari — Content Strategist</title>
+<title>Ed Angsari — Content Strategist &amp; Prompt Engineer</title>
+<script>(function(){try{if(localStorage.getItem('site-theme')==='light'){document.documentElement.setAttribute('data-theme','light');}}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
@@ -26,6 +27,26 @@
   --glow-1:rgba(139,175,212,0.16);
   --glow-2:rgba(93,120,255,0.12);
   --ring-glass:rgba(255,255,255,0.06);
+  --nav-scrolled-bg:rgba(6,12,24,0.88);
+}
+:root[data-theme="light"]{
+  --navy-deepest:#F4F7FC;
+  --navy-deep:#FFFFFF;
+  --navy-mid:#EBF0F8;
+  --navy-surface:#E5ECF6;
+  --navy-border:#D8E1EE;
+  --navy-border-light:#C3D1E3;
+  --silver:#42557A;
+  --silver-bright:#101B2E;
+  --white:#0A1526;
+  --accent:#3D6FA8;
+  --text-muted:#5C6E8C;
+  --text-dim:#8896AC;
+  --green:#15803D;
+  --glow-1:rgba(61,111,168,0.09);
+  --glow-2:rgba(93,120,255,0.06);
+  --ring-glass:rgba(10,21,38,0.05);
+  --nav-scrolled-bg:rgba(244,247,252,0.86);
 }
 html{scroll-behavior:smooth}
 body{
@@ -36,6 +57,7 @@ body{
   line-height:1.7;
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
+  transition:background-color 0.4s ease,color 0.4s ease;
 }
 
 /* CURSOR GLOW */
@@ -86,7 +108,8 @@ body::before{
 }
 
 /* GLOBAL BG CANVAS */
-#bgCanvas{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.9}
+#bgCanvas{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.9;transition:opacity 0.6s ease}
+:root[data-theme="light"] #bgCanvas{opacity:0.1}
 
 /* SCROLL PROGRESS */
 .scroll-progress{
@@ -106,7 +129,7 @@ nav{
   transition:background 0.5s,backdrop-filter 0.5s,border-color 0.5s;
 }
 nav.scrolled{
-  background:rgba(6,12,24,0.88);
+  background:var(--nav-scrolled-bg);
   backdrop-filter:blur(16px);
   border-bottom-color:var(--navy-border);
 }
@@ -118,6 +141,7 @@ nav.scrolled{
   transition:opacity 0.6s 0.8s,transform 0.6s 0.8s;
 }
 .nav-logo.visible{opacity:1;transform:translateY(0)}
+.nav-right{display:flex;align-items:center;gap:1.5rem}
 .nav-links{display:flex;gap:2rem;list-style:none}
 .nav-links li{opacity:0;transform:translateY(-8px)}
 .nav-links a{text-decoration:none;color:var(--text-muted);font-size:14px;transition:color 0.2s;position:relative}
@@ -135,6 +159,20 @@ nav.scrolled{
   transition:border-color 0.2s,background 0.2s!important;
 }
 .nav-cta:hover{background:var(--navy-surface)!important;border-color:var(--accent)!important}
+.theme-toggle{
+  width:34px;height:34px;border-radius:50%;
+  border:0.5px solid var(--navy-border-light);
+  background:var(--navy-surface);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:border-color 0.2s,background 0.2s,transform 0.2s;
+  color:var(--text-muted);
+}
+.theme-toggle:hover{border-color:var(--accent);color:var(--silver-bright);transform:translateY(-2px)}
+.theme-toggle svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6}
+.theme-toggle .icon-moon{display:block}
+.theme-toggle .icon-sun{display:none}
+:root[data-theme="light"] .theme-toggle .icon-moon{display:none}
+:root[data-theme="light"] .theme-toggle .icon-sun{display:block}
 
 /* HERO */
 .hero{
@@ -402,8 +440,8 @@ section{padding:6rem 2.5rem;max-width:900px;margin:0 auto}
 .rocket-stage{
   position:relative;height:56vh;min-height:380px;margin-top:3rem;
   border-radius:16px;overflow:hidden;
-  background:radial-gradient(ellipse at 50% 40%,rgba(139,175,212,0.08),transparent 65%);
-  border:0.5px solid var(--navy-border);
+  background:radial-gradient(ellipse at 50% 40%,rgba(139,175,212,0.12),transparent 65%),#060C18;
+  border:0.5px solid #243452;
   cursor:grab;touch-action:none;
 }
 .rocket-stage canvas{display:block;width:100%;height:100%}
@@ -529,19 +567,25 @@ footer{
 
 <nav id="mainNav">
   <a href="#" class="nav-logo" id="navLogo">Ed Angsari</a>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="#about">About</a></li>
-    <li><a href="#services">Services</a></li>
-    <li><a href="#work">Work</a></li>
-    <li><a href="#contact" class="nav-cta">Contact</a></li>
-  </ul>
+  <div class="nav-right">
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+    <button class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" type="button">
+      <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
 </nav>
 
 <!-- HERO -->
 <div class="hero">
   <div class="hero-grid">
     <div>
-      <p class="hero-eyebrow">Content Strategist &amp; Video Producer</p>
+      <p class="hero-eyebrow">Content Strategist, Video Producer &amp; Prompt Engineer</p>
       <h1 class="hero-headline">
         <span class="line"><span class="line-inner">I help creators and brands</span></span>
         <span class="line"><span class="line-inner">understand <em>why</em> their</span></span>
@@ -659,7 +703,7 @@ footer{
     <div class="about-right reveal-right">
       <div class="about-tag reveal-delay-1">
         <span>Expertise</span>
-        YouTube channel management, video production &amp; editing, content strategy, affiliate &amp; monetization setup
+        YouTube channel management, video production &amp; editing, content strategy, prompt engineering, affiliate &amp; monetization setup
       </div>
       <div class="about-tag reveal-delay-2">
         <span>Tools &amp; gear</span>
@@ -1073,37 +1117,57 @@ try{
   rocket.add(scanRing);
 
   // SCAN SPARKS (particles chasing the scan ring)
-  const sparkCount=36;
+  const sparkCount=110;
   const sparkGeo=new THREE.BufferGeometry();
   const sparkPos=new Float32Array(sparkCount*3);
   const sparkSeed=[];
   for(let i=0;i<sparkCount;i++){
-    sparkSeed.push({angle:Math.random()*Math.PI*2, r:0.6+Math.random()*0.12, jitter:Math.random()*0.06});
+    sparkSeed.push({angle:Math.random()*Math.PI*2, r:0.55+Math.random()*0.22, jitter:Math.random()*0.08});
   }
   sparkGeo.setAttribute('position', new THREE.BufferAttribute(sparkPos,3));
   const sparks=new THREE.Points(sparkGeo, new THREE.PointsMaterial({
-    color:cGlow, size:0.028, transparent:true, opacity:0.85, sizeAttenuation:true, blending:THREE.AdditiveBlending, depthWrite:false
+    color:cGlow, size:0.024, transparent:true, opacity:0.8, sizeAttenuation:true, blending:THREE.AdditiveBlending, depthWrite:false
   }));
   sparks.userData.isScanSparks=true;
   rocket.add(sparks);
 
   // ENGINE EXHAUST STREAM
-  const exhaustCount=90;
+  const exhaustCount=260;
   const exhaustGeo=new THREE.BufferGeometry();
   const exhaustPos=new Float32Array(exhaustCount*3);
   const exhaustState=[];
   const nozzleSpots=[[0,0],[0.17,0],[0,0.17],[-0.17,0],[0,-0.17]];
   for(let i=0;i<exhaustCount;i++){
     const spot=nozzleSpots[i%nozzleSpots.length];
-    exhaustState.push({x:spot[0], z:spot[1], y:-1.75, life:Math.random(), speed:0.014+Math.random()*0.012, drift:(Math.random()-0.5)*0.01});
+    exhaustState.push({x:spot[0], z:spot[1], y:-1.75, life:Math.random(), speed:0.012+Math.random()*0.014, drift:(Math.random()-0.5)*0.012});
   }
   exhaustGeo.setAttribute('position', new THREE.BufferAttribute(exhaustPos,3));
   const exhaustMat=new THREE.PointsMaterial({
-    color:cAccent, size:0.05, transparent:true, opacity:0.55, sizeAttenuation:true, blending:THREE.AdditiveBlending, depthWrite:false
+    color:cAccent, size:0.042, transparent:true, opacity:0.5, sizeAttenuation:true, blending:THREE.AdditiveBlending, depthWrite:false
   });
   const exhaust=new THREE.Points(exhaustGeo, exhaustMat);
   exhaust.userData.isExhaust=true;
   rocket.add(exhaust);
+
+  // AMBIENT DUST (persistent particle atmosphere around the whole rocket)
+  const dustCount=240;
+  const dustGeo=new THREE.BufferGeometry();
+  const dustPos=new Float32Array(dustCount*3);
+  const dustSeed=[];
+  for(let i=0;i<dustCount;i++){
+    const r=0.85+Math.random()*2.1;
+    const theta=Math.random()*Math.PI*2;
+    dustSeed.push({
+      baseX:Math.cos(theta)*r, baseZ:Math.sin(theta)*r, baseY:(Math.random()-0.5)*3.8,
+      phase:Math.random()*Math.PI*2, speed:0.3+Math.random()*0.6, amp:0.05+Math.random()*0.12
+    });
+  }
+  dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos,3));
+  const dust=new THREE.Points(dustGeo, new THREE.PointsMaterial({
+    color:cSilver, size:0.02, transparent:true, opacity:0.4, sizeAttenuation:true, blending:THREE.AdditiveBlending, depthWrite:false
+  }));
+  dust.userData.isDust=true;
+  rocket.add(dust);
 
   let explodeTarget=0, explodeProgress=0;
   function updateExplode(){
@@ -1199,6 +1263,18 @@ try{
         exhaustMat.opacity=0.5*(1-ex*0.6);
         return;
       }
+      if(obj.userData.isDust){
+        const posAttr=obj.geometry.attributes.position;
+        const time=reduceMotion?0:flickerT;
+        for(let i=0;i<dustSeed.length;i++){
+          const s=dustSeed[i];
+          posAttr.array[i*3]=s.baseX+Math.sin(time*s.speed+s.phase)*s.amp;
+          posAttr.array[i*3+1]=s.baseY+Math.cos(time*s.speed*0.8+s.phase)*s.amp;
+          posAttr.array[i*3+2]=s.baseZ+Math.sin(time*s.speed*1.2+s.phase)*s.amp;
+        }
+        posAttr.needsUpdate=true;
+        return;
+      }
       const d=obj.userData.dir;
       obj.position.set(
         obj.userData.assembled.x+d.x*ex,
@@ -1241,6 +1317,25 @@ document.addEventListener('mousemove', e=>{mx=e.clientX;my=e.clientY});
   glow.style.left=cx+'px'; glow.style.top=cy+'px';
   requestAnimationFrame(animGlow);
 })();
+
+// THEME TOGGLE
+const themeToggle=document.getElementById('themeToggle');
+if(themeToggle){
+  themeToggle.addEventListener('click', ()=>{
+    const isLight=document.documentElement.getAttribute('data-theme')==='light';
+    if(isLight){
+      document.documentElement.removeAttribute('data-theme');
+      themeToggle.setAttribute('aria-label','Switch to light theme');
+    }else{
+      document.documentElement.setAttribute('data-theme','light');
+      themeToggle.setAttribute('aria-label','Switch to dark theme');
+    }
+    try{localStorage.setItem('site-theme', document.documentElement.getAttribute('data-theme')==='light'?'light':'dark');}catch(e){}
+  });
+  if(document.documentElement.getAttribute('data-theme')==='light'){
+    themeToggle.setAttribute('aria-label','Switch to dark theme');
+  }
+}
 
 // NAV SCROLL
 const nav=document.getElementById('mainNav');
